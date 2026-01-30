@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан AQR | Французская кухня в Челябинске</title>
+    <meta name="description" content="Ресторан AQR в Челябинске предлагает изысканную французскую кухню, авторские коктейли и уютную атмосферу. Бронируйте столик онлайн.">
+    <meta name="keywords" content="ресторан Челябинск, французская кухня, бронь столика, банкеты, свадьбы, ужин, бизнес-ланч">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #D4AF37;
+            --accent: #2E8B57;
+            --light: #FFF8E1;
+            --dark: #2C2C2C;
+            --gray: #5A5A5A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(44, 44, 44, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(44, 44, 44, 0.98);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            color: var(--light);
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            color: var(--secondary);
+            line-height: 1;
+        }
+        
+        .logo span {
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            color: #ccc;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: var(--light);
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        /* Section Common */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            background-color: var(--light);
+        }
+        
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item-img {
+            width: 120px;
+            flex-shrink: 0;
+        }
+        
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .menu-item-info {
+            padding: 20px;
+            flex: 1;
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 18px;
+        }
+        
+        .menu-item-desc {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Bar Section */
+        .bar-section {
+            background-color: #f9f5f0;
+        }
+        
+        .bar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .bar-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .bar-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .bar-item-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .bar-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .bar-item:hover .bar-item-img img {
+            transform: scale(1.1);
+        }
+        
+        .bar-item-info {
+            padding: 20px;
+        }
+        
+        .bar-item-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .bar-item-ingredients {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .bar-item-price {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 18px;
+        }
+        
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        /* Reservation Section */
+        .reservation-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--light);
+        }
+        
+        .reservation-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .reservation-form {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        .reservation-info {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .reservation-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        /* Map Section */
+        #map {
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding-right: 20px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .reservation-container {
+                flex-direction: column;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background-color: rgba(44, 44, 44, 0.98);
+                transition: left 0.3s;
+                padding: 20px;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 20px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>AQR</h1>
+                <span>РЕСТОРАН ФРАНЦУЗСКОЙ КУХНИ</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#bar">Барная карта</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#reservation">Бронь</a></li>
+                    <li><a href="#map">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Изысканная французская кухня в Челябинске</h2>
+                <p>Ресторан «AQR» приглашает вас в мир утонченных вкусов, изысканных блюд и непревзойденного сервиса. Откройте для себя гастрономическое искусство в самом сердце Челябинска.</p>
+                <a href="#reservation" class="btn">Забронировать столик</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>О нас</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Наша история</h3>
+                    <p>Ресторан «AQR» был основан в 2015 году шеф-поваром с 20-летним опытом работы во Франции. Наша цель — привнести в Челябинск подлинный вкус французской кухни с использованием местных сезонных продуктов.</p>
+                    <p>Мы тщательно отбираем поставщиков, чтобы гарантировать качество каждого ингредиента. Наше меню обновляется каждый сезон, чтобы предложить гостям самые свежие и вкусные блюда.</p>
+                    <p>В нашем ресторане царит атмосфера уюта и изысканности. Идеальное место для романтического ужина, деловой встречи или семейного праздника.</p>
+                    <a href="#gallery" class="btn btn-secondary">Посмотреть галерею</a>
+                </div>
+                <div class="about-image">
+                    <a href="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" data-fancybox="about">
+                        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Интерьер ресторана AQR">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наше меню</h2>
+            </div>
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-tab="starters">Закуски</button>
+                <button class="tab-btn" data-tab="salads">Салаты</button>
+                <button class="tab-btn" data-tab="main">Основные блюда</button>
+                <button class="tab-btn" data-tab="desserts">Десерты</button>
+            </div>
+            
+            <div class="tab-content active" id="starters">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-img">
+                            <img src="https://images.gastronom.ru/byLYEERujRQQBw7nE7k5y2beGYnFPCPUgcG6n1EKldM/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzFkZTFmMGZkLWRlYzUtNGIxOC05MTExLWM1NGQyNmJhNGNjNy5qcGVn.webp" alt="Фуа-гра">
+                        </div>
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Фуа-гра с трюфелем</div>
+                                <div class="menu-item-price">1850 ₽</div>
+                            </div>
+                            <div class="menu-item-desc">Нежнейшая фуа-гра с трюфельным соусом и тостами из бриоши</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-img">
+                            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Улитки">
+                        </div>
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Эскарго по-бургундски</div>
+                                <div class="menu-item-price">1450 ₽</div>
+                            </div>
+                            <div class="menu-item-desc">Улитки в чесночном масле с зеленью и белым вином</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-img">
+                            <img src="https://i.pinimg.com/736x/95/5f/58/955f589cf8418db3544dd2f4c7a7ad93.jpg" alt="Паштет">
+                        </div>
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Домашний паштет</div>
+                                <div class="menu-item-price">1250 ₽</div>
+                            </div>
+                            <div class="menu-item-desc">Печеночный паштет с коньяком, клюквенным конфитюром и гренками</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="salads">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-img">
+                            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1384&q=80" alt="Салат Нисуаз">
+                        </div>
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Салат Нисуаз</div>
+                                <div class="menu-item-price">1650 ₽</div>
+                            </div>
+                            <div class="menu-item-desc">Тунец, стручковая фасоль, яйцо, оливки, томаты, картофель с заправкой из оливкового масла</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-img">
+                            <img src="https://aif-s3.aif.ru/images/010/731/2c261bb3d4b64423c5255f87ba863eb0.jpg" alt="Салат с козьим сыром">
+                        </div>
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Салат с козьим сыром</div>
+                                <div class="menu-item-price">1550 ₽</div>
+                            </div>
+                            <div class="menu-item-desc">Листья салата, запеченный козий сыр, груша, грецкие орехи, медово-горчичная заправка</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bar Section -->
+    <section class="bar-section" id="bar">
+        <div class="container">
+            <div class="section-title">
+                <h2>Барная карта</h2>
+            </div>
+            <div class="bar-grid">
+                <div class="bar-item">
+                    <div class="bar-item-img">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Коктейль">
+                    </div>
+                    <div class="bar-item-info">
+                        <div class="bar-item-name">Французский 75</div>
+                        <div class="bar-item-ingredients">Джин, лимонный сок, сироп, шампанское</div>
+                        <div class="bar-item-price">850 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="bar-item">
+                    <div class="bar-item-img">
+                        <img src="https://images.unsplash.com/photo-1609951651556-5334e2706168?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Коктейль">
+                    </div>
+                    <div class="bar-item-info">
+                        <div class="bar-item-name">Кир Рояль</div>
+                        <div class="bar-item-ingredients">Крем де кассис, шампанское</div>
+                        <div class="bar-item-price">950 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="bar-item">
+                    <div class="bar-item-img">
+                        <img src="https://images.unsplash.com/photo-1570598912132-0ba1dc952b7d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Вино">
+                    </div>
+                    <div class="bar-item-info">
+                        <div class="bar-item-name">Шато Марго 2015</div>
+                        <div class="bar-item-ingredients">Красное сухое вино, Бордо</div>
+                        <div class="bar-item-price">12500 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="bar-item">
+                    <div class="bar-item-img">
+                        <img src="https://s0.rbk.ru/v6_top_pics/media/img/5/78/347322680008785.jpeg" alt="Виски">
+                    </div>
+                    <div class="bar-item-info">
+                        <div class="bar-item-name">Macallan 18 лет</div>
+                        <div class="bar-item-ingredients">Односолодовый виски, выдержка в бочках из-под хереса</div>
+                        <div class="bar-item-price">4500 ₽/порция</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Галерея</h2>
+            </div>
+            <div class="gallery-grid">
+                <a href="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" data-fancybox="gallery" class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Интерьер ресторана">
+                </a>
+                <a href="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" data-fancybox="gallery" class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Блюда ресторана">
+                </a>
+                <a href="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" data-fancybox="gallery" class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Шеф-повар готовит">
+                </a>
+                <a href="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" data-fancybox="gallery" class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Столовая">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="reservation-section" id="reservation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Бронирование столика</h2>
+            </div>
+            <div class="reservation-container">
+                <div class="reservation-form">
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Дата</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Время</label>
+                            <input type="time" id="time" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Количество гостей</label>
+                            <select id="guests" class="form-control" required>
+                                <option value="1">1 человек</option>
+                                <option value="2" selected>2 человека</option>
+                                <option value="3">3 человека</option>
+                                <option value="4">4 человека</option>
+                                <option value="5">5 человек</option>
+                                <option value="6">6 человек</option>
+                                <option value="7">7 человек</option>
+                                <option value="8">8 человек</option>
+                                <option value="9">9 человек</option>
+                                <option value="10">10 и более</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Особые пожелания</label>
+                            <textarea id="message" class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Забронировать через Telegram</button>
+                    </form>
+                </div>
+                <div class="reservation-info">
+                    <h3>Ресторан «AQR»</h3>
+                    <p>Мы рады гостям каждый день с 12:00 до 23:00. Рекомендуем бронировать столик заранее, особенно в пятницу и выходные дни.</p>
+                    <p>Для мероприятий и банкетов доступен отдельный зал на 50 человек. Свяжитесь с нами для организации вашего праздника.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Адрес:</strong><br>
+                                Челябинск
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Телефон:</strong><br>
+                                +7 (351) 123-45-67
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Часы работы:</strong><br>
+                                Пн-Чт: 12:00-23:00, Пт-Сб: 12:00-01:00, Вс: 12:00-22:00
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <h1>AQR</h1>
+                        <span>РЕСТОРАН ФРАНЦУЗСКОЙ КУХНИ</span>
+                    </div>
+                    <p>Изысканная французская кухня в самом сердце Челябинска. Гастрономические впечатления высшего уровня.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Главная</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#menu">Меню</a></li>
+                        <li><a href="#bar">Барная карта</a></li>
+                        <li><a href="#reservation">Бронь столика</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Челябинск</li>
+                        <li><i class="fas fa-phone"></i> +7 (351) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@gurman-restaurant.ru</li>
+                        <li><i class="fas fa-clock"></i> Пн-Чт: 12:00-23:00, Пт-Сб: 12:00-01:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Ресторан «AQR». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+    <script>
+        // Инициализация мобильного меню
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Закрытие мобильного меню при клике на ссылку
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mainNav').classList.remove('active');
+                document.getElementById('mobileMenuBtn').querySelector('i').classList.remove('fa-times');
+                document.getElementById('mobileMenuBtn').querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Изменение header при скролле
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Табы меню
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Убираем активный класс у всех кнопок и контента
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Добавляем активный класс к текущей кнопке
+                this.classList.add('active');
+                
+                // Показываем соответствующий контент
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+       
+
+        // Обработка формы бронирования
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Останавливаем стандартную отправку формы
+    
+    // Собираем данные из формы
+    const formData = {
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        guests: document.getElementById('guests').value,
+        message: document.getElementById('message').value || 'нет'
+    };
+    
+    // Проверяем обязательные поля
+    if (!formData.name || !formData.phone || !formData.date || !formData.time) {
+        alert('Пожалуйста, заполните все обязательные поля: Имя, Телефон, Дата и Время');
+        return;
+    }
+    
+    // Формируем сообщение для Telegram (более простой вариант)
+    const telegramMessage = `Новая бронь в ресторане "AQR"%0A%0AИмя: ${formData.name}%0AТелефон: ${formData.phone}%0AДата: ${formData.date}%0AВремя: ${formData.time}%0AГостей: ${formData.guests}%0AПожелания: ${formData.message}%0A%0AАдрес: Челябинск, ул. Братьев Кашириных, 111`;
+    
+    // Ссылка на Telegram (прямой вариант)
+    // %0A - это кодированный символ новой строки
+    const telegramUrl = `https://t.me/Nu_et_ya?text=${telegramMessage}`;
+    
+    // Открываем Telegram в новом окне
+    window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+    
+    // Показываем уведомление
+    alert('✅ Бронирование отправлено! Открываю Telegram...');
+    
+    // Очищаем форму (опционально)
+    // document.getElementById('bookingForm').reset();
+});
+
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Инициализация fancybox для галереи
+        $(document).ready(function() {
+            $('[data-fancybox]').fancybox({
+                buttons: [
+                    "zoom",
+                    "share",
+                    "slideShow",
+                    "fullScreen",
+                    "download",
+                    "thumbs",
+                    "close"
+                ]
+            });
+        });
+    </script>
+    
+    <!-- Яндекс Карты API -->
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=ваш_api_ключ" async></script>
+    
+    <!-- Альтернативно, можно использовать Google Карты -->
+    <!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script> -->
+</body>
+</html>
